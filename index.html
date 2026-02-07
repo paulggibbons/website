@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopting AI: A People-First Approach — Paul Gibbons &amp; James Healy</title>
+    <meta name="description" content="Adopting AI: A People-First Approach by Paul Gibbons and James Healy. Navigate the intelligence transition with a humanistic, practical guide to AI adoption, strategy, ethics, and governance.">
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1a1a2e;
+            color: #faf0e6;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== Typography ===== */
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: #f4a261;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #e76f51;
+        }
+
+        /* ===== Layout ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            color: #f4a261;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(244, 162, 97, 0.15);
+            padding: 0.75rem 0;
+            transition: box-shadow 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #f4a261;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #faf0e6;
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.85;
+            transition: opacity 0.3s, color 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: #f4a261;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #faf0e6;
+            margin: 5px 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 8rem 1.5rem 5rem;
+            background:
+                radial-gradient(ellipse at 30% 80%, rgba(231, 111, 81, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(244, 162, 97, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(231, 111, 81, 0.08) 0%, transparent 70%),
+                linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 60%, rgba(244, 162, 97, 0.06) 0%, transparent 40%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(2%, -2%) scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.85rem;
+            color: #f4a261;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #faf0e6 0%, #f4a261 50%, #e76f51 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: rgba(250, 240, 230, 0.85);
+            margin-bottom: 1rem;
+        }
+
+        .hero-authors {
+            font-size: 1.15rem;
+            color: #f4a261;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: rgba(250, 240, 230, 0.7);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-style: italic;
+        }
+
+        /* ===== CTA Button ===== */
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            background: linear-gradient(135deg, #f4a261, #e76f51);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #f4a261, #e76f51);
+            z-index: -1;
+            opacity: 0;
+            filter: blur(12px);
+            transition: opacity 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(244, 162, 97, 0.4);
+            color: #1a1a2e;
+        }
+
+        .cta-btn:hover::before {
+            opacity: 1;
+        }
+
+        .cta-btn-secondary {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #f4a261;
+            background: transparent;
+            border: 2px solid #f4a261;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s, transform 0.3s;
+            margin-left: 1rem;
+        }
+
+        .cta-btn-secondary:hover {
+            background: rgba(244, 162, 97, 0.1);
+            color: #f4a261;
+            transform: translateY(-2px);
+        }
+
+        /* ===== The Book Section ===== */
+        .book-section {
+            background:
+                linear-gradient(180deg, #1a1a2e 0%, #0f0f23 100%);
+            border-top: 1px solid rgba(244, 162, 97, 0.1);
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .book-description p {
+            color: rgba(250, 240, 230, 0.85);
+            font-size: 1.05rem;
+        }
+
+        .book-description .highlight {
+            color: #f4a261;
+            font-weight: 600;
+        }
+
+        .book-aside {
+            background: rgba(244, 162, 97, 0.06);
+            border-left: 3px solid #f4a261;
+            border-radius: 0 8px 8px 0;
+            padding: 2rem;
+        }
+
+        .book-aside h3 {
+            color: #f4a261;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .book-aside p {
+            color: rgba(250, 240, 230, 0.8);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .book-structure {
+            margin-top: 1.5rem;
+        }
+
+        .book-structure li {
+            list-style: none;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(244, 162, 97, 0.1);
+            color: rgba(250, 240, 230, 0.8);
+            font-size: 0.95rem;
+        }
+
+        .book-structure li span {
+            color: #f4a261;
+            font-weight: 600;
+        }
+
+        /* ===== What You'll Learn Section ===== */
+        .learn-section {
+            background: #1a1a2e;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .pillar {
+            background: rgba(250, 240, 230, 0.03);
+            border: 1px solid rgba(244, 162, 97, 0.12);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .pillar:hover {
+            transform: translateY(-4px);
+            border-color: rgba(244, 162, 97, 0.35);
+        }
+
+        .pillar-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .pillar h3 {
+            font-size: 1.15rem;
+            color: #f4a261;
+            margin-bottom: 1rem;
+        }
+
+        .pillar ul {
+            list-style: none;
+        }
+
+        .pillar ul li {
+            padding: 0.4rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+            color: rgba(250, 240, 230, 0.8);
+            font-size: 0.95rem;
+        }
+
+        .pillar ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.85rem;
+            width: 6px;
+            height: 6px;
+            background: #e76f51;
+            border-radius: 50%;
+        }
+
+        /* ===== Quotes Section ===== */
+        .quotes-section {
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(231, 111, 81, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #0f0f23 0%, #1a1a2e 100%);
+            border-top: 1px solid rgba(244, 162, 97, 0.1);
+        }
+
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .quote-card {
+            background: rgba(250, 240, 230, 0.03);
+            border-radius: 12px;
+            padding: 2.5rem;
+            position: relative;
+            border: 1px solid rgba(244, 162, 97, 0.08);
+        }
+
+        .quote-card::before {
+            content: '\201C';
+            position: absolute;
+            top: -0.2rem;
+            left: 1.5rem;
+            font-size: 5rem;
+            color: rgba(244, 162, 97, 0.15);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: rgba(250, 240, 230, 0.9);
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+        }
+
+        .quote-attribution {
+            color: #f4a261;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding-left: 1rem;
+        }
+
+        /* ===== Authors Section ===== */
+        .authors-section {
+            background: #1a1a2e;
+            border-top: 1px solid rgba(244, 162, 97, 0.1);
+        }
+
+        .authors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2.5rem;
+        }
+
+        .author-card {
+            background: rgba(250, 240, 230, 0.03);
+            border: 1px solid rgba(244, 162, 97, 0.1);
+            border-radius: 12px;
+            padding: 2.5rem;
+        }
+
+        .author-card h3 {
+            font-size: 1.4rem;
+            color: #f4a261;
+            margin-bottom: 0.5rem;
+        }
+
+        .author-role {
+            color: rgba(250, 240, 230, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+            font-style: italic;
+        }
+
+        .author-card p {
+            color: rgba(250, 240, 230, 0.8);
+            font-size: 0.95rem;
+        }
+
+        .author-highlights {
+            list-style: none;
+            margin-top: 1.25rem;
+        }
+
+        .author-highlights li {
+            padding: 0.35rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+            color: rgba(250, 240, 230, 0.75);
+            font-size: 0.9rem;
+        }
+
+        .author-highlights li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.7rem;
+            width: 6px;
+            height: 6px;
+            background: #e76f51;
+            border-radius: 50%;
+        }
+
+        /* ===== Final CTA Section ===== */
+        .final-cta {
+            background:
+                radial-gradient(ellipse at 50% 50%, rgba(231, 111, 81, 0.2) 0%, transparent 60%),
+                linear-gradient(180deg, #1a1a2e 0%, #0f0f23 100%);
+            text-align: center;
+            padding: 6rem 0;
+            border-top: 1px solid rgba(244, 162, 97, 0.1);
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #faf0e6, #f4a261);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.25rem;
+        }
+
+        .final-cta p {
+            color: rgba(250, 240, 230, 0.75);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .book-meta {
+            margin-top: 2rem;
+            color: rgba(250, 240, 230, 0.5);
+            font-size: 0.85rem;
+        }
+
+        .book-meta span {
+            margin: 0 0.5rem;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #0f0f23;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(244, 162, 97, 0.08);
+        }
+
+        footer p {
+            color: rgba(250, 240, 230, 0.4);
+            font-size: 0.85rem;
+        }
+
+        /* ===== Animations ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 900px) {
+            .book-grid,
+            .authors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillars {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 3.5rem 0;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(26, 26, 46, 0.98);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid rgba(244, 162, 97, 0.15);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .cta-btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+            }
+
+            .quote-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .author-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav id="navbar">
+    <div class="container">
+        <span class="nav-brand">Adopting AI</span>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#book">The Book</a></li>
+            <li><a href="#learn">What You'll Learn</a></li>
+            <li><a href="#quotes">Quotes</a></li>
+            <li><a href="#authors">Authors</a></li>
+            <li><a href="#buy" class="cta-btn" style="padding: 0.5rem 1.25rem; font-size: 0.9rem;">Buy Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <p class="hero-eyebrow">A New Book for the Intelligence Transition</p>
+        <h1>Adopting AI</h1>
+        <p class="hero-subtitle">The People-First Approach</p>
+        <p class="hero-authors">by Paul Gibbons &amp; James Healy</p>
+        <p class="hero-tagline">"The gap between AI technology and AI value is a people gap."</p>
+        <div class="hero-buttons">
+            <a href="#buy" class="cta-btn">Buy Now</a>
+            <a href="#book" class="cta-btn-secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== The Book ===== -->
+<section class="book-section" id="book">
+    <div class="container">
+        <div class="fade-in">
+            <p class="section-label">The Book</p>
+            <h2>Navigate the Intelligence Transition</h2>
+        </div>
+        <div class="book-grid">
+            <div class="book-description fade-in">
+                <p>We are at the beginning of what the authors call <span class="highlight">the intelligence transition</span>&mdash;a period in human history defined by our relationship with the new intelligence we have created.</p>
+                <p>As among the most transformative technologies ever invented, rivaling fire and writing, AI can be directed with noble, humanist intentions toward our most pressing problems and our most inspirational dreams. Or it can be harnessed for catastrophic misuse.</p>
+                <p>Many attempts to adopt technology fail because they are treated as technology projects rather than <span class="highlight">people projects</span>. The limiting factor in AI adoption is not compute or inference but how quickly human systems can adapt. Our current generation of frontier models is already far more powerful than businesses need.</p>
+                <p>This book starts with an essential mindset shift: <span class="highlight">thinking of AI as an intelligence, not just a technology or a tool</span>. Doing that helps adopters see beyond the all-too-prevalent use case mindset that degrades human work and misses the transformative potential of AI.</p>
+            </div>
+            <div class="book-aside fade-in">
+                <h3>Three Perspectives, One Framework</h3>
+                <p>"The first section of this book is optimistic, the last section cautionary, the middle deeply practical. In those sections, the people-first idea guides the why of AI, the what we use it for, the how we adopt it, and the whether we should."</p>
+                <ul class="book-structure">
+                    <li><span>Part I:</span> The Why, The What, and The What's Next</li>
+                    <li><span>Part II:</span> People-First AI Strategy, Adoption &amp; Workforce</li>
+                    <li><span>Part III:</span> Ethics and Governance</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== What You'll Learn ===== -->
+<section class="learn-section" id="learn">
+    <div class="container">
+        <div class="fade-in">
+            <p class="section-label">What You'll Learn</p>
+            <h2>Three Pillars of People-First AI</h2>
+        </div>
+        <div class="pillars">
+            <div class="pillar fade-in">
+                <span class="pillar-icon" aria-hidden="true">&#9670;</span>
+                <h3>The Why, The What, The What's Next</h3>
+                <ul>
+                    <li>AI as the most transformative general purpose technology since fire</li>
+                    <li>What AI actually is&mdash;and what it isn't</li>
+                    <li>Frontier models, agents, and the AI landscape of 2025 and beyond</li>
+                    <li>Where we could be by 2040: from science to art to work</li>
+                </ul>
+            </div>
+            <div class="pillar fade-in">
+                <span class="pillar-icon" aria-hidden="true">&#9670;</span>
+                <h3>People-First Strategy &amp; Adoption</h3>
+                <ul>
+                    <li>People-first AI strategy for leaders</li>
+                    <li>Adaptive adoption: moving beyond the "use case" mindset</li>
+                    <li>Learning to learn in an AI world</li>
+                    <li>Closing the people gap between AI capability and AI value</li>
+                </ul>
+            </div>
+            <div class="pillar fade-in">
+                <span class="pillar-icon" aria-hidden="true">&#9670;</span>
+                <h3>Ethics &amp; Governance</h3>
+                <ul>
+                    <li>Opacity, emergence, and intellectual property</li>
+                    <li>People or profit? The human cost of automation</li>
+                    <li>Five ethical issues in AI deployment</li>
+                    <li>AI law, governance frameworks, and responsible adoption</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Quotes ===== -->
+<section class="quotes-section" id="quotes">
+    <div class="container">
+        <div class="fade-in">
+            <p class="section-label">From the Book</p>
+            <h2>Voices on the Intelligence Transition</h2>
+        </div>
+        <div class="quotes-grid">
+            <div class="quote-card fade-in">
+                <p class="quote-text">AI will be "more profound than electricity or fire."</p>
+                <p class="quote-attribution">&mdash; Sundar Pichai, CEO of Google</p>
+            </div>
+            <div class="quote-card fade-in">
+                <p class="quote-text">Most people underestimate how radical the upside of AI could be, but I think most people underestimate how bad the risks could be.</p>
+                <p class="quote-attribution">&mdash; Dario Amodei, CEO of Anthropic, from "Machines of Loving Grace"</p>
+            </div>
+            <div class="quote-card fade-in">
+                <p class="quote-text">On the one hand, we feel as if humanity is at the dawn of a new era. Having a thinking partner, a co-intelligence working on humanity's most inspiring dreams and most pressing problems, is tantalizing. At the same time, we've never encountered a technology that presented as many risks.</p>
+                <p class="quote-attribution">&mdash; from Adopting AI</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Authors ===== -->
+<section class="authors-section" id="authors">
+    <div class="container">
+        <div class="fade-in">
+            <p class="section-label">About the Authors</p>
+            <h2>Half a Century of Change Expertise</h2>
+        </div>
+        <div class="authors-grid">
+            <div class="author-card fade-in">
+                <h3>Paul Gibbons</h3>
+                <p class="author-role">Keynote Speaker &middot; Author &middot; AI Ethicist</p>
+                <p>Paul is a keynote speaker on AI adoption, AI ethics, and the Future of Work, delivering keynotes on five continents and in three languages. An early AI ethicist since 2015, he was a partner at IBM Consulting and their best-known thought leader on the human side of technology. He is the author of seven books on organizational leadership and change, including two bestsellers.</p>
+                <ul class="author-highlights">
+                    <li>Former Partner, IBM Consulting</li>
+                    <li>Former Professor of Business Ethics, University of Denver</li>
+                    <li>Pioneered behavioral science approach to organizational change</li>
+                    <li>Degrees in biochemistry, organizational psychology, and philosophy</li>
+                    <li>Certified Master Coach; voted UK's top CEO "super coach"</li>
+                </ul>
+            </div>
+            <div class="author-card fade-in">
+                <h3>James Healy</h3>
+                <p class="author-role">Consultant &middot; Author &middot; Behavioral Scientist</p>
+                <p>James is the founder of The Behaviour Boutique, applying behavioral science to help organizations change culture, adopt new technology, and improve performance. He has led projects in over sixty countries on six continents. Previously, he co-founded and globally led Deloitte's Behaviour First offering.</p>
+                <ul class="author-highlights">
+                    <li>Founder &amp; Managing Director, The Behaviour Boutique</li>
+                    <li>Former Deloitte&mdash;co-founded Behaviour First offering</li>
+                    <li>14 years in banking at Credit Suisse &amp; Standard Chartered</li>
+                    <li>Host of The B-Word podcast on behavioral science</li>
+                    <li>BSc Philosophy &amp; MSc International History, LSE</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Final CTA ===== -->
+<section class="final-cta" id="buy">
+    <div class="container">
+        <div class="fade-in">
+            <h2>Begin the Intelligence Transition</h2>
+            <p>Navigate AI adoption with confidence. A practical, ethical, and people-first guide for leaders, strategists, and anyone shaping the future of work.</p>
+            <a href="https://www.amazon.com/Adopting-AI-People-first-Paul-Gibbons/dp/B0F18ZXHKP" class="cta-btn" target="_blank" rel="noopener">Buy on Amazon</a>
+            <div class="book-meta">
+                <span>Paperback</span> &middot;
+                <span>282 pages</span> &middot;
+                <span>ISBN 979-8-9900855-3-4</span> &middot;
+                <span>&copy; 2025 Phronesis Media</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Paul Gibbons &amp; James Healy. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- ===== JavaScript ===== -->
+<script>
+    // Mobile nav toggle
+    (function() {
+        var toggle = document.getElementById('navToggle');
+        var links = document.getElementById('navLinks');
+        toggle.addEventListener('click', function() {
+            links.classList.toggle('open');
+        });
+
+        // Close nav on link click (mobile)
+        var navItems = links.querySelectorAll('a');
+        for (var i = 0; i < navItems.length; i++) {
+            navItems[i].addEventListener('click', function() {
+                links.classList.remove('open');
+            });
+        }
+    })();
+
+    // Navbar shadow on scroll
+    (function() {
+        var navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    })();
+
+    // Fade-in on scroll (Intersection Observer)
+    (function() {
+        var elements = document.querySelectorAll('.fade-in');
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function(entries) {
+                for (var i = 0; i < entries.length; i++) {
+                    if (entries[i].isIntersecting) {
+                        entries[i].target.classList.add('visible');
+                        observer.unobserve(entries[i].target);
+                    }
+                }
+            }, { threshold: 0.15 });
+
+            for (var i = 0; i < elements.length; i++) {
+                observer.observe(elements[i]);
+            }
+        } else {
+            // Fallback: show all
+            for (var i = 0; i < elements.length; i++) {
+                elements[i].classList.add('visible');
+            }
+        }
+    })();
+</script>
+
+</body>
+</html>
